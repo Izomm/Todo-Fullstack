@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Discover{% endblock %}
+{% block css %}   <link rel="stylesheet" href="/static/css/base.css">{% endblock %}
+
+
+{% block content %}
+<header>
+        <nav class="flex justify-between mx-6 my-2 mt-4">
+            <ul class="flex items-center">
+                <img class="w-4" src="/static/images/icons/1hero.png" />
+                <a href="" class="ms-2 text-[#5f02f6] font-bold">Todo AI</a>
+
+            </ul>
+            <ul class="flex justify-between ">
+            
+
+                <a class="flex items-center mx-6" href="http://127.0.0.1:8000/tasks/">
+                    <img class="w-4" src="/static/images/icons/clipboard.png" alt="">
+                    <p>My Tasks</p>
+                </a>
+
+                <a class="flex items-center mx-6" href="http://127.0.0.1:8000/logout/">
+                    <img class="w-4" src="/static/images/icons/exit.png" alt="">
+                    <p>Signout</p>
+                </a>
+
+                <a class="flex items-center mx-6">
+                    <img class="w-4" src="static/images/icons/user.png" alt="">
+
+                </a>
+
+
+            </ul>
+        </nav>
+        <div class="hl border border-gray-100 mt-4 "> </div>
+    </header>
+ 
+ <main class="mx-6 mt-12">
+        <div class="discovery-feed mx-6 my-6">
+            <div class="flex items-center mb-2">
+                <img class="w-4" src="/static/images/icons/world-wide-web.png" alt="">
+                <h2 class="ms-2 text-4xl font-bold text-[#5f02f6] ">Discovery Feed</h2>
+            </div>
+            <p>See what others are accomplishing and find inspiration for your own day. <br> Add any task that resonates
+                with
+                you to your personal list.</p>
+
+        </div>
+
+
+        {% if tasks %}
+<table>
+    <thead/>
+        <tr>
+            <th>User</th>
+            <th>Task</th>
+        </tr>
+     </thead>
+   <tbody>
+        {% for task in tasks %}
+        
+        <tr data-id={{task.id}}>
+            <td>{{task.user.username}}</td>
+            <td>{{task.task}}</td>
+        
+
+        
+
+        {%endfor%}
+  <tbody>
+</table>
+
+
+{%endif%}
+
+
+
+
+{% comment %}  
+    {{ promptform.as_p }}
+
+    <div id="spinner" style="display:none">Thinking...</div>
+    <input type="hidden" id="prompt-id" value="" />
+
+    <button >Prompt</button> {% endcomment %}
+   
+  
+    
+    <div id="result"></div>
+
+    <ul id='task-list'>
+
+    
+        
+    </ul>
+    <button id="save-btn" style="display:none" > Save Task</button>
+    
+
+
+
+
+
+
+        
+
+    </main>
+{% endblock %}
+
+{% block script %}
+<script> 
+    
+     const addTask = (tasks) => {
+
+        const ul = document.getElementById('task-list')
+        ul.innerHTML = ''  // clear previous
+
+        
+
+        console.log(tasks)
+        {% comment %} const tasks = Array.isArray(tasks) ? data.tasks : [] {% endcomment %}
+        
+        let count = 0;
+        tasks.forEach((task, index) => {
+            count++
+            const dv = document.createElement('div')
+            const li = document.createElement('li')
+            const icon = document.createElement('a')
+
+            li.innerText = task 
+            
+
+            icon.innerHTML = '<i class="fa-solid fa-arrow-right" >'
+            icon.dataset.id = index
+            icon.classList.add('icon')
+            
+            li.appendChild(icon)
+            
+
+            
+            {% comment %} dv.appendChild(li) {% endcomment %}
+
+          
+            
+            
+
+            ul.appendChild(li)
+
+
+           
+
+           
+        })
+
+
+          document.querySelectorAll('.icon').forEach(button =>{
+                button.addEventListener('click', ()=>{
+                    const index = button.dataset.id
+                    console.log(`index ${index}`)
+                    const ul = document.querySelector('#task-list')
+                    console.log(ul.children[index].innerText)
+
+                    sendTask('http://127.0.0.1:8000/accepttask/', ul.children[index].innerText )
+
+                } )
+            })
+
+
+ 
+        
+
+    
+
+        }
+const sendPrompt = async () => {
+
+    console.log('sendPrompt fired')
+   
+    
+    const prompt = document.getElementById('prompt');
+    console.log(`Prompt is ${prompt.value}`)
+    console.dir(prompt)
+    
+    // show spinner
+    document.getElementById('spinner').style.display = 'block';
+    document.getElementById('result').innerText = '';
+
+    const response = await fetch('http://127.0.0.1:8000/genai/', {
+        
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body:  JSON.stringify({'prompt':prompt.value})
+    });
+
+    const data = await response.json();
+
+    // hide spinner, show result
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('save-btn').style.display = 'block';
+    document.getElementById('prompt-id').value = data.id
+  
+  
+    
+
+    document.getElementById('result').innerText = data.response;
+    
+    
+
+    addTask(data.response)
+
+}
+
+
+
+
+    const button = document.querySelector('button')
+    
+   
+
+    {% comment %} console.log(button) {% endcomment %}
+
+    button.addEventListener('click', sendPrompt)
+
+
+           
+    const sendTask = async (url,content) => {
+        const prompt = document.getElementById('prompt');
+        const id = document.getElementById('prompt-id').value 
+
+        const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body:  JSON.stringify({'task':content,'prompt':prompt.value,'id':id })
+    });
+
+        const data = await response.json();
+
+        console.log(`responserr ${data.response}`)
+
+    }
+    
+
+    
+</script>
+  
+{% endblock %}

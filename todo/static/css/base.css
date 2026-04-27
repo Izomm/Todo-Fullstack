@@ -1,0 +1,84 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #c7c7c7;
+    font-weight: bold;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* slide in from left */
+.table-content-row {
+    animation: slideIn 0.3s ease forwards;
+    opacity: 0;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+tr:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+tr:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+tr:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+tr:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+
+
+.focus-input:focus {
+    outline: none;
+    border: 2px solid rgb(31, 134, 244);
+
+
+}
+
+.focus {
+    border: 2px solid rgba(31, 134, 244, 0);
+    border-radius: 20px;
+
+}
+
+.focus-div:focus {
+
+    border: 2px solid blue;
+}
+
+.purple-grad-bg {
+    background: linear-gradient(to bottom right, #9d1dff, #7235ff);
+
+}
+
+/* .p {
+    background: linear-gradient(to bottom right, #5f02f6], #7235ff);
+
+} */

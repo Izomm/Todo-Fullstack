@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block css %}   <link rel="stylesheet" href="/static/css/base.css">{% endblock %}
+
+
+{% block content %}
+
+    <header>
+        <nav class="flex justify-between mx-6 my-2 mt-4">
+            <ul class="flex items-center">
+                <img class="w-4" src="/static/images/icons/1hero.png" />
+                <a href="" class="ms-2 text-[#5f02f6] font-bold">Todo AI</a>
+
+            </ul>
+            <ul class="flex justify-between ">
+                <a class="flex items-center mx-6" href="http://127.0.0.1:8000/discover/">
+                    <img class="w-4" src="/static/images/icons/world-wide-web.png" alt="">
+                    <p>Discovery</p>
+
+                </a>
+
+                <a class="flex items-center mx-6">
+                    <img class="w-4" src="/static/images/icons/clipboard.png" alt="">
+                    <p>My Tasks</p>
+                </a>
+
+                <a class="flex items-center mx-6">
+                    <img class="w-4" src="/static/images/icons/exit.png" alt="">
+                    <p>Signout</p>
+                </a>
+
+                <a class="flex items-center mx-6">
+                    <img class="w-4" src="static/images/icons/user.png" alt="">
+
+                </a>
+
+
+            </ul>
+        </nav>
+        <div class="hl border border-gray-100 mt-4 "> </div>
+    </header>
+
+     <main class="mx-6 mt-12">
+
+        <div class="pt-14">
+            <div class="bg-blue-50 rounded-4xl p-6 mx-auto flex justify-center w-fit">
+                <img src="/static/images/icons/1hero.png" class="w-20 " alt="">
+            </div>
+            <div class="flex justify-center text-center">
+                <h2 class="text-6xl font-bold">Welcome to <br /><span class="text-blue-700"> MindfulDo</sp an>
+                </h2>
+            </div>
+
+            <div class="flex justify-center text-center mt-6">
+                <p>The Social todo app powered by AI. Discovery <br> inspiration, stay organized and let AI help you
+                    <br> clear your mind.
+                </p>
+            </div>
+
+            <div class="bg-gray-900 text-white w-fit px-16 py-2 rounded-xl flex justify-center mx-auto mt-12">
+                <a href="">
+                    <button>Continue with Google
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </a>
+
+            </div>
+            <div class="flex justify-center text-gray-400 mt-6">
+                <p>By signing in, you agree to discover a more midful way of doing</p>
+            </div>
+        </div>
+    </main>
+
+    
+
+
+
+
+
+
+
+{% endblock %}
+

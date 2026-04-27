@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block css %}   <link rel="stylesheet" href="/static/css/base.css">{% endblock %}
+
+
+{% block content %}
+
+    <header>
+        <nav class="flex justify-between mx-6 my-2 mt-4">
+            <ul class="flex items-center">
+                <a href="http://127.0.0.1:8000/" class='flex items-center'>
+                    <img class="w-4" src="/static/images/icons/1hero.png" />
+                    <p class="ms-2 text-[#5f02f6] font-bold">Todo AI</p>
+                </a>
+
+            </ul>
+            <ul class="flex justify-between ">
+                <a class="flex items-center" href="http://127.0.0.1:8000/discover/">
+                    <img class="w-4" src="/static/images/icons/world-wide-web.png" alt=""/>
+                    <p>Discovery</p>
+
+                </a>
+
+                <a class="flex items-center mx-6" href="http://127.0.0.1:8000/logout/">
+                    <img class="w-4" src="/static/images/icons/exit.png" alt="">
+                    <p>Signout</p>
+                </a>
+
+                <a class="flex items-center mx-6">
+                    <img class="w-4" src="static/images/icons/user.png" alt="">
+
+                </a>
+
+
+            </ul>
+        </nav>
+        <div class="hl border border-gray-100 mt-4 "> </div>
+    </header>
+
+  
+  <main class="mx-6 mt-12">
+
+        <div class="flex flex-col mx-8  purple-grad-bg p-8 rounded-4xl text-white">
+            <div class="flex items-center mb-8">
+                <img class="w-6" src="static/images/icons/star.png" alt="">
+                <h3 class="ms-2 text-2xl font-bold">AI Assistant</h3>
+            </div>
+            <div class="mb-6">
+                <p class="text-xl">What's on your mind? Tell me your mood for the day, and i'll suggest a path.</p>
+            </div>
+            <div class="pb-8">
+
+                <textarea placeholder="e.g i want to be productive today but feel a bit tired.." id="prompt"
+                    class=" w-full bg-gray-100/20  text-white p-6 rounded-2xl   resize-none h-30 overflow-hidden ">
+
+                    </textarea>
+
+            </div>
+            <div class="flex items-center justify-center bg-white text-blue-600 py-4 rounded-xl ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="#6b20ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-send-icon lucide-send">
+                    <path
+                        d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                    <path d="m21.854 2.147-10.94 10.939" />
+                </svg>
+                <p class="ms-4 font-bold text-[#5f02f6]">Get Suggestions</p>
+            </div>
+        </div>
+
+
+        <!-- Add something Section -->
+        <section>
+
+
+            <div class="mt-12">
+                <div class="mb-6">
+                    <div class="flex font-bold items-center mb-2 ">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="#6b20ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-layout-template-icon lucide-layout-template">
+                            <rect width="18" height="7" x="3" y="3" rx="1" />
+                            <rect width="9" height="7" x="3" y="14" rx="1" />
+                            <rect width="5" height="7" x="16" y="14" rx="1" />
+                        </svg>
+                        <h3 class="ms-2 text-2xl text-[#5f02f6]">Today's Focus</h3>
+                    </div>
+                    <p class="text-gray-500">Organize your thoughts and stay on track</p>
+                </div>
+
+                <div class="w-full">
+                    <textarea id="prompt" placeholder="Add something to your list..." rows="1"
+                        class="focus w-full bg-gray-100 rounded-2xl px-4 py-3 focus-input resize-none h-30 overflow-hidden pt-6">
+
+                    </textarea>
+                    <div class="-mt-10 ms-4 flex items-center ">
+                        <div class="flex items-center  bg-gray-200 px-4 rounded-xl">
+                            <img class="w-4" src="static/images/icons/lock(1).png" alt="">
+                            <p class="text-lg font-bold ms-2  text-gray-600">Private</p>
+
+                        </div>
+                        <div>
+                            <p class="ms-4 text-sm italic  text-gray-400">Only you can see this task.</p>
+
+                        </div>
+
+
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Task List Section -->
+        <section>
+            <div class="flex mt-12 border border-gray-300 p-4 rounded-2xl">
+                <div>
+                    <input class="w-6 h-6" type="radio">
+                </div>
+                <div class="ms-12 flex flex-col">
+                    <div>
+                        <p>Perform post-training recovery including physiotherapy and ice bath</p>
+                    </div>
+                    <div class="flex mt-2">
+                        <div class="flex items-center">
+                            <img class="w-4" src="static/images/icons/user.png" alt="">
+                            <p class="ms-1">You</p>
+                        </div>
+                        <div class="flex items-center ms-4">
+                            <img class="w-4" src="static/images/icons/calendar.png" alt="">
+                            <p class="ms-1">24/04/226</p>
+                        </div>
+
+                        <div class="ms-6 bg-[#5f02f6]/20 px-1 rounded ">
+                            <p class="font-bold text-[#5f02f6]">AI</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex mt-4 border border-gray-300 p-4 rounded-2xl">
+                <div>
+                    <input class="w-6 h-6" type="radio">
+                </div>
+                <div class="ms-12 flex flex-col">
+                    <div>
+                        <p>Perform post-training recovery including physiotherapy and ice bath</p>
+                    </div>
+                    <div class="flex mt-2">
+                        <div class="flex items-center">
+                            <img class="w-4" src="static/images/icons/user.png" alt="">
+                            <p class="ms-1">You</p>
+                        </div>
+                        <div class="flex items-center ms-4">
+                            <img class="w-4" src="static/images/icons/calendar.png" alt="">
+                            <p class="ms-1">24/04/226</p>
+                        </div>
+
+                        <div class="ms-6 bg-[#5f02f6]/20 px-1 rounded ">
+                            <p class="font-bold text-[#5f02f6]">AI</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+    <script>
+        lucide.createIcons()
+    </script>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+<div id="header">
+<h3>Welcome</h3>
+    
+<span class="logo">{{name}} has {{tasks|length}} task{{ tasks|length|pluralize }}</span> 
+</div>
+
+{% if tasks %}
+<table>
+    <thead/>
+        <tr>
+            <th>User</th>
+            <th>Task</th>
+        </tr>
+     </thead>
+   <tbody>
+        {% for task in tasks %}
+        
+        <tr class='table-content-row' data-id={{task.id}}>
+            <td>{{task.user.username}}</td>
+            <td data-id={{task.task.id}}>{{task.task}} <i id='button' class="fa fa-trash" aria-hidden="true"></i></td>
+
+        </tr>
+        
+
+        
+
+        {%endfor%}
+  <tbody>
+</table>
+
+
+{%endif%}
+
+
+
+
+ 
+    {{ promptform.as_p }}
+
+    <div id="spinner" style="display:none">Thinking...</div>
+    <input type="hidden" id="prompt-id" value="" />
+
+    <button >Prompt</button>
+   
+  
+    
+    <div id="result"></div>
+
+    <ul id='task-list'>
+
+    
+        
+    </ul>
+    <button id="save-btn" style="display:none" > Save Task</button>
+    
+
+
+
+{% endblock %}
+
+{% block script %} 
+
+<script>
+    
+    const button = document.querySelectorAll('#button')
+    
+    button.forEach(btn =>{
+        btn.addEventListener('click', (e) => {
+       
+        const clickedBtn = e.target
+        const row = clickedBtn.closest('tr')
+
+        const send = deleteTask('http://127.0.0.1:8000/userhome/deletetask', row.dataset.id, row)
+     
+
+    
+
+    // go up to parent tr
+   
+    
+})
+
+
+    })
+
+
+ const deleteTask = async (url,id, row) =>{
+    
+
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body:  JSON.stringify({'id':id })
+    });
+
+        const data = await response.text();
+
+   if (response.ok) {
+    console.log(data) 
+    row.remove()             // true if status 200-299
+    return 'success'  // task deleted
+
+    } else {
+        const error = await response.json()
+        console.log(error.error)    // task not found
+        console.log(response.status) // 404
+    }
+
+    
+    
+
+    
+}
+
+
+
+
+
+
+const rows = document.querySelectorAll('tbody tr')
+const style = document.createElement('style')
+
+let css = ''
+rows.forEach((row, index) => {
+    css += `tr:nth-child(${index + 1}) { animation-delay: ${(index + 1) * 0.1}s; }\n`
+})
+
+style.innerHTML += css
+document.head.appendChild(style)
+
+    
+
+</script>
+
+{% endblock %}
+

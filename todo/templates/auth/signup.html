@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% load static %}
+{%block css%}<link href="{% static "css/signup.css" %}" rel="stylesheet"> {%endblock%}
+{% block content %}
+
+
+<div class="card">
+    <h2>Sign Up</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Create Account</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+
+
+
+
+{% endblock %}
